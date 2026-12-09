@@ -1111,6 +1111,191 @@
             pointer-events: none;
             z-index: 9998;
         }
+
+        /* =========================================================
+           SEÇÃO PARA PAIS E RESPONSÁVEIS (TELA INICIAL)
+           ========================================================= */
+        .parents-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+            color: #5b21b6;
+            font-weight: 700;
+            font-size: 1.02rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .parents-section {
+            max-width: 680px;
+            width: 100%;
+            margin: 30px auto 0;
+            background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+            border: 3px solid #fcd34d;
+            border-radius: 28px;
+            padding: 26px 24px;
+            box-shadow: var(--shadow-md);
+            text-align: left;
+        }
+
+        .parents-section h2 {
+            font-size: 1.35rem;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .parents-section p {
+            color: #44403c;
+            font-size: 1.02rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .parents-project-tag {
+            display: inline-block;
+            margin-top: 8px;
+            background: #ede9fe;
+            color: #5b21b6;
+            border: 2px solid #c4b5fd;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================================
+           GALERIA DEDICADA: NOSSA TURMA, NOSSA CRIATIVIDADE!
+           ========================================================= */
+        .gallery-view-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 8px;
+        }
+
+        .gallery-view-header h2 {
+            font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+            font-weight: 700;
+            color: #4c1d95;
+            margin-bottom: 10px;
+        }
+
+        .gallery-view-header p {
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .gallery-highlight {
+            max-width: 760px;
+            margin: 18px auto 22px;
+            background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+            border: 3px solid #22c55e;
+            border-radius: 20px;
+            padding: 16px 20px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #15803d;
+            text-align: center;
+            line-height: 1.5;
+            box-shadow: var(--shadow-md);
+        }
+
+        .gallery-view-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .gallery-card {
+            background: #ffffff;
+            border: 3px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            margin: 0;
+        }
+
+        .gallery-card:hover,
+        .gallery-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: #c4b5fd;
+            outline: none;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            background: #ffffff;
+            display: block;
+        }
+
+        .gallery-card figcaption {
+            padding: 12px 14px;
+            border-top: 2px solid #f1f5f9;
+        }
+
+        .gallery-card-title {
+            display: block;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .gallery-card-caption {
+            display: block;
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .gallery-count {
+            text-align: center;
+            color: #64748b;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        /* =========================================================
+           AJUSTES PARA CELULAR
+           ========================================================= */
+        @media (max-width: 640px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 12px;
+            }
+            .parents-section {
+                padding: 20px 16px;
+            }
+            .splash-card {
+                padding: 32px 18px;
+            }
+            .fs-nav-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 1.1rem;
+            }
+            .gallery-highlight {
+                font-size: 1.02rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1137,7 +1322,7 @@
                     <span>Padrão</span>
                 </button>
 
-                <button onclick="openGalleryDrawer()" class="btn-hamburger" aria-label="Abrir Desenhos da Turma">
+                <button onclick="openGalleryView()" class="btn-hamburger" aria-label="Abrir Desenhos da Turma">
                     <span>☰</span>
                     <span>Desenhos da Turma</span>
                 </button>
@@ -1160,7 +1345,24 @@
                     <span>🚀</span>
                     <span>INICIAR</span>
                 </button>
+                <br>
+                <a class="parents-link" href="#secao-pais">📚 Para pais e responsáveis</a>
             </div>
+
+            <!-- Seção informativa para pais e responsáveis -->
+            <section id="secao-pais" class="parents-section" aria-label="Informação para pais e responsáveis">
+                <h2><span>📚</span><span>Para pais e responsáveis</span></h2>
+                <p>
+                    Este site foi desenvolvido como parte de uma intervenção pedagógica, com o objetivo de tornar o processo de aprendizagem mais interativo, lúdico e significativo.
+                </p>
+                <p>
+                    Por meio de atividades digitais, buscamos estimular a construção de frases, a criatividade, o desenvolvimento da linguagem e o protagonismo das crianças no processo de aprendizagem.
+                </p>
+                <p>
+                    Mais do que um jogo, esta ferramenta representa uma experiência de aprendizagem construída com a participação dos alunos.
+                </p>
+                <span class="parents-project-tag">🎓 Projeto de Extensão Universitária — Programar Brincando · UFLA</span>
+            </section>
         </div>
     </main>
 
@@ -1192,6 +1394,37 @@
                 </div>
             </div>
         </div>
+    </main>
+
+    <!-- ===========================================================
+         GALERIA DEDICADA: NOSSA TURMA, NOSSA CRIATIVIDADE!
+         =========================================================== -->
+    <main id="view-gallery" class="view-section">
+        <div class="gallery-view-header">
+            <h2>🎨 Nossa Turma, Nossa Criatividade!</h2>
+            <p>
+                Os desenhos desta galeria foram produzidos pelos alunos durante as atividades pedagógicas do projeto.
+                Cada trabalho é uma forma de expressão e de participação na construção desta experiência de aprendizagem.
+            </p>
+        </div>
+
+        <div class="gallery-highlight">
+            💛 “Cada desenho conta uma história. Aqui celebramos a criatividade, a imaginação e a participação de cada criança!”
+        </div>
+
+        <div class="gallery-view-actions">
+            <button class="btn-nav-secondary" onclick="showMainView('view-splash')">
+                <span>⬅</span>
+                <span>Início</span>
+            </button>
+            <button class="btn-nav-primary" onclick="openFullscreenGallery()">
+                <span>▶️</span>
+                <span>Ver em apresentação</span>
+            </button>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+        <p id="gallery-count" class="gallery-count"></p>
     </main>
 
     <!-- ===========================================================
@@ -2000,20 +2233,82 @@
             startGalleryLoop();
         }
 
+        // Legendas curtas e positivas da galeria (genéricas, sem nomes nem depoimentos)
+        const GALLERY_CAPTIONS = [
+            'Criatividade em cada traço! ✏️',
+            'Uma história contada em desenho! 🌟',
+            'Imaginação sem limites! 🚀',
+            'Que produção incrível! 🎨',
+            'Cada traço é uma descoberta! 💡',
+            'Arte feita com carinho! ❤️'
+        ];
+
+        // Abre a galeria dedicada (grade com todos os desenhos da turma)
+        function openGalleryView() {
+            playSound('mode');
+            renderGalleryGrid();
+            showMainView('view-gallery');
+        }
+
+        // Monta a grade da galeria a partir de galleryItems.
+        // Para adicionar um desenho novo: coloque o arquivo N.jpg em desenhos/
+        // e aumente TOTAL_DESENHOS. A miniatura em desenhos/mini/ é opcional:
+        // se ela não existir, o card usa a imagem original.
+        function renderGalleryGrid() {
+            const grid = document.getElementById('gallery-grid');
+            if (!grid || galleryItems.length === 0) return;
+            grid.innerHTML = galleryItems.map((item, i) => `
+                <figure class="gallery-card" tabindex="0" role="button" aria-label="Ampliar ${item.name}"
+                        onclick="openGalleryLightbox(${i})"
+                        onkeydown="if(event.key === 'Enter') openGalleryLightbox(${i})">
+                    <img src="${PASTA_DESENHOS}mini/${i + 1}.jpg" alt="${item.name}" loading="lazy" decoding="async"
+                         onerror="this.onerror=null;this.src='${item.url}';">
+                    <figcaption>
+                        <span class="gallery-card-title">${item.name}</span>
+                        <span class="gallery-card-caption">${GALLERY_CAPTIONS[i % GALLERY_CAPTIONS.length]}</span>
+                    </figcaption>
+                </figure>
+            `).join('');
+            document.getElementById('gallery-count').textContent = `${galleryItems.length} produções da turma 💛`;
+        }
+
+        // Abre um desenho ampliado (reaproveita a tela cheia) com o loop pausado,
+        // para olhar com calma um desenho só.
+        function openGalleryLightbox(index) {
+            galleryIndex = index;
+            updateGalleryUI();
+            if (galleryIsPlaying) {
+                galleryIsPlaying = false;
+                stopGalleryLoop();
+                updatePlayBtnUI();
+            }
+            document.getElementById('fullscreen-gallery').classList.add('open');
+        }
+
         function openGalleryDrawer() {
             document.getElementById('drawer-backdrop').classList.add('open');
             document.getElementById('gallery-drawer').classList.add('open');
+            if (!galleryIsPlaying) startGalleryLoop();
         }
 
-        function closeGalleryDrawer() {
+        function closeGalleryDrawer(keepLoop = false) {
             document.getElementById('drawer-backdrop').classList.remove('open');
             document.getElementById('gallery-drawer').classList.remove('open');
+            // Pausa o loop quando a gaveta fecha (e a tela cheia não está aberta),
+            // para ele não continuar avançando sozinho em segundo plano.
+            if (!keepLoop && !document.getElementById('fullscreen-gallery').classList.contains('open') && galleryIsPlaying) {
+                galleryIsPlaying = false;
+                stopGalleryLoop();
+                updatePlayBtnUI();
+            }
         }
 
         function openFullscreenGallery() {
-            closeGalleryDrawer();
+            closeGalleryDrawer(true);
             document.getElementById('fullscreen-gallery').classList.add('open');
             updateGalleryUI();
+            // A apresentação em tela cheia é um slideshow: garante o loop rodando.
+            if (!galleryIsPlaying) startGalleryLoop();
         }
 
         function closeFullscreenGallery() {
